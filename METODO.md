@@ -22,7 +22,7 @@ Además hay secciones por tipo de proyecto. Hoy existe solo **"Si es una web"** 
    - Después research con fuentes y comparar 2–3 opciones con precios reales.
    - La elegida va a `docs/decisiones.md` con su porqué.
    - Lo mismo cada vez que entra una pieza nueva (correo, pagos…).
-3. **Plan.** `PLAN.md` con todas las fases, de inicio a entrega. Lo no definido va como tarea de "definir X" dentro de su fase, así siempre hay un siguiente paso. El plan es un mapa, no un contrato: fases y tareas se suman, mueven o parten en el camino, y las lejanas pueden tener tareas gruesas que se parten al llegar. Todos los títulos de fase se escriben `## Fase X — nombre` (también `## Fase R — revisión visual` y `## Fase S — seguridad`), porque el aviso de orden solo reconoce ese formato.
+3. **Plan.** `PLAN.md` con todas las fases, de inicio a entrega. Lo no definido va como tarea de "definir X" dentro de su fase, así siempre hay un siguiente paso. El plan es un mapa, no un contrato: fases y tareas se suman, mueven o parten en el camino, y las lejanas pueden tener tareas gruesas que se parten al llegar. Los títulos de fase se escriben `## Fase X — nombre` (también `## Fase R — revisión visual` y `## Fase S — seguridad`). El aviso de orden revisa toda sección que tenga tareas, se llame "Fase" o no.
 4. **`CLAUDE.md` del proyecto.** Solo datos fijos, comandos y reglas propias. Máximo 5 KB. Las decisiones no van aquí.
 5. **Avisos automáticos.** Los dos hooks (ver "Las piezas") desde el primer día.
 
@@ -87,7 +87,7 @@ Piezas que se sumaron con el mismo criterio:
 | Pieza | Para qué | Desde |
 |---|---|---|
 | `docs/mapa.md` | Una fila por pantalla: lo que se ve, lo que se mueve o se toca y qué archivos la hacen. **Se lee antes de proponer o cambiar algo** | Cuando haya pantallas |
-| Comentario arriba de cada archivo | Qué hace el archivo. El aviso de orden revisa que esté y que el mapa lo nombre | Desde el primer archivo |
+| Comentario arriba de cada archivo | Qué hace el archivo | Desde el primer archivo |
 | `npm run revisar` | Red de seguridad antes de publicar: tipos, build y que las páginas abran (y que las privadas den 403) | Cuando haya código |
 | `docs/problemas.md` | Qué hacer cuando algo falla en vivo: cómo darse cuenta, dónde mirar y cómo arreglarlo | Al publicar |
 | `.claude/launch.json` | El servidor local, para probar en el navegador integrado | Desde el primer código |

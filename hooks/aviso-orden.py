@@ -31,7 +31,7 @@ def problemas(raiz):
     claude = leer(raiz, 'CLAUDE.md')
     hay = []
     if len(plan.encode()) > MAX_PLAN:
-        hay.append(f'PLAN.md pesa {len(plan.encode())} bytes (máximo {MAX_PLAN}): pasar lo hecho a docs/plan-hecho.md o el detalle a docs/historial/fase-NN.md.')
+        hay.append(f'PLAN.md pesa {len(plan.encode())} bytes (máximo {MAX_PLAN}): pasar lo hecho a docs/plan-hecho.md o el detalle al archivo de su sección en docs/historial/.')
     if claude is not None and len(claude.encode()) > MAX_CLAUDE:
         hay.append(f'CLAUDE.md pesa {len(claude.encode())} bytes (máximo {MAX_CLAUDE}): dejar solo reglas, datos fijos y comandos.')
 
@@ -39,13 +39,16 @@ def problemas(raiz):
     for i, l in enumerate(lineas, 1):
         if l.startswith('- [x]'):
             if len(l) > MAX_HECHA:
-                hay.append(f'PLAN.md:{i} tarea hecha de {len(l)} caracteres (máximo {MAX_HECHA}): una línea corta y el detalle en docs/historial/fase-NN.md.')
+                hay.append(f'PLAN.md:{i} tarea hecha de {len(l)} caracteres (máximo {MAX_HECHA}): una línea corta y el detalle en el archivo de su sección en docs/historial/.')
             if i < len(lineas) and lineas[i].startswith('  -'):
-                hay.append(f'PLAN.md:{i} tarea hecha con sub-puntos: pasarlos a docs/historial/fase-NN.md.')
+                hay.append(f'PLAN.md:{i} tarea hecha con sub-puntos: pasarlos al archivo de su sección en docs/historial/.')
 
     limpio = sin_comentarios(plan)
-    # Una fase sin nada pendiente ya no va en el plan.
-    for titulo, cuerpo in re.findall(r'^## (Fase [^\n]*)\n(.*?)(?=^## |\Z)', limpio, re.M | re.S):
+    # Una sección sin nada pendiente ya no va en el plan. Se miran todas las que tienen tareas, se llamen "Fase" o no;
+    # "Dónde quedamos" no es una sección de tareas.
+    for titulo, cuerpo in re.findall(r'^## ([^\n]*)\n(.*?)(?=^## |\Z)', limpio, re.M | re.S):
+        if titulo.strip() == 'Dónde quedamos':
+            continue
         if '- [x]' in cuerpo and '- [ ]' not in cuerpo:
             hay.append(f'PLAN.md: "{titulo}" ya no tiene nada pendiente: pasarla a docs/plan-hecho.md.')
 
