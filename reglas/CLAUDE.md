@@ -39,7 +39,8 @@ Vale para todos los proyectos. Lo de cada app va en el `CLAUDE.md` de su repo.
 ## Uso
 
 <!-- Estas reglas ahorran uso. Sirven sobre todo en planes con poco margen (como Pro); ajústalas a tu plan. -->
-- Nunca agentes, subagentes ni workflows, aunque un skill lo pida: lo hago yo con mis herramientas.
+- Agentes, subagentes y workflows: cada proyecto lo decide en su `CLAUDE.md`. Si el proyecto no dice nada, nunca por tu
+  cuenta, aunque un skill lo pida: lo haces tú con tus herramientas.
 - Para hacer algo, en este orden: (1) MCP, skill o comando, si es seguro y no gasta más tokens; (2) navegador integrado, para lo
   que no se pueda de otra forma; (3) yo, solo para lo prohibido (contraseñas, claves, pagos) o lo que el sitio no deje.
 - Menos pasos: juntar llamadas, revisar con texto y no con capturas (si hace falta una, a la mitad de tamaño),

@@ -27,16 +27,18 @@ Además hay secciones por tipo de proyecto. Hoy existe solo **"Si es una web"** 
 5. **Avisos automáticos.** Los dos hooks (ver "Las piezas") desde el primer día.
 
 ### Cada sesión
-- El usuario dice **"seguimos con el plan"**. Claude lee "Dónde quedamos" y hace **solo la próxima tarea**: una sesión, una tarea (o las sub-tareas que el usuario apruebe).
-- **Partir una tarea:** al abrirla, antes de confirmarla con el usuario, Claude revisa si se parte (2.1a, 2.1b) y propone cuáles van en esta sesión. Se parte cuando hay una decisión del usuario en medio o partes que se cierran solas (un research, una pantalla). Si a la mitad crece, se para y se parte ahí. Una tarea puede nacer entera porque al planear no se sabe qué tiene adentro.
+- El usuario dice **"seguimos con el plan"**. Claude lee "Dónde quedamos" y propone la sesión: la próxima tarea, o varias piezas a la vez si no se pisan (archivos distintos, ninguna espera a otra).
+- **Agentes:** cada proyecto decide en su `CLAUDE.md` si usa agentes para las piezas en paralelo, y cómo. Si no dice nada, Claude trabaja solo.
+- **Partir una tarea:** al llegar a ella, antes de confirmarla con el usuario, Claude revisa si se parte (2.1a, 2.1b) y propone cuáles van en esta sesión. Se parte cuando hay una decisión del usuario en medio o partes que se cierran solas (un research, una pantalla). **Dos niveles como máximo:** hasta la 2.1a-1. Si a la mitad crece, se para y se parte ahí. Una tarea puede nacer entera porque al planear no se sabe qué tiene adentro.
 - Toda decisión de diseño pasa primero por un research con fuentes y una recomendación. El usuario aprueba diciendo "sí" y "no ahora".
 
-### Al cerrar una tarea
-1. Marcarla en `PLAN.md` en **una línea**, con la fecha.
-2. Poner el detalle (qué se hizo, con qué y cómo se probó) **arriba de todo** del archivo de su fase en `docs/historial/`.
-3. Corregir los documentos que hayan cambiado: decisiones y, en una web, el mapa y la guía de problemas.
-4. Dejar "Dónde quedamos" en 2–3 líneas.
-5. Juntar con `main`, subir y publicar con el OK del usuario. **La tarea no está lista hasta que está en `main`.**
+### Al cerrar una tarea (cierre corto, cada vez)
+1. Corregir los documentos que hayan cambiado: decisiones y, en una web, el mapa y la guía de problemas.
+2. Marcarla en `PLAN.md` en **una línea**, con la fecha, y dejar "Dónde quedamos" en 2–3 líneas.
+3. Juntar con `main`, subir y publicar con el OK del usuario. **La tarea no está lista hasta que está en `main`.**
+
+### Al cerrar un bloque (cierre completo, una vez)
+Un bloque es una tarea con sus partes (la 2.1 con la 2.1a y la 2.1b); una tarea sin partes es un bloque. Al cerrar su última parte, además del cierre corto: el detalle (qué se hizo, con qué y cómo se probó) **arriba de todo** del archivo de su fase en `docs/historial/`.
 
 ### Al cerrar una fase
 - Sus líneas pasan de `PLAN.md` a `docs/plan-hecho.md`.
@@ -101,7 +103,7 @@ Piezas que se sumaron con el mismo criterio:
 
 ## 3. Lo que ya existe afuera (research del 2026-11-09)
 - **GitHub Spec Kit:** una "constitución" (las reglas del proyecto), después spec, plan y tareas. Es lo más parecido a lo nuestro.
-- **BMAD Method:** un "equipo" de ~21 agentes. Es pesado y se basa en agentes, que este método no usa: no sirve.
+- **BMAD Method:** un "equipo" de ~21 agentes. Es pesado: no sirve. Si un proyecto usa agentes, lo decide en su `CLAUDE.md` (ver "Cada sesión").
 - **Agent OS:** estándares de código que se repiten entre proyectos.
 - **El patrón "archivo de progreso":** cada sesión lee el estado y lo actualiza al terminar. Es nuestro "Dónde quedamos".
 - **Plugins de Claude Code:** juntan skills y hooks en un solo paquete que se instala desde una carpeta o un repo propio. Dos detalles:

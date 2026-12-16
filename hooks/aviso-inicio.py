@@ -5,7 +5,8 @@
 # No usa internet (no hace git fetch): mira lo que ya está en esta compu.
 import json, os, re, select, subprocess, sys
 
-PARTIR = 'Antes de confirmar la próxima tarea con el usuario, revisa si se parte (2.1a, 2.1b) y propón cuáles van en esta sesión.'
+PARTIR = ('Antes de confirmar la sesión con el usuario, mira la bandeja de decisiones (si el plan la tiene) y qué va en paralelo; '
+          'parte en dos niveles como máximo (2.1a, 2.1b) y propón qué va en esta sesión.')
 
 
 def git(raiz, *args):

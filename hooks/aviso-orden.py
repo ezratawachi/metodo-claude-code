@@ -45,9 +45,9 @@ def problemas(raiz):
 
     limpio = sin_comentarios(plan)
     # Una sección sin nada pendiente ya no va en el plan. Se miran todas las que tienen tareas, se llamen "Fase" o no;
-    # "Dónde quedamos" no es una sección de tareas.
+    # "Dónde quedamos" y la "Bandeja de decisiones" (si el proyecto la usa) no son secciones de tareas.
     for titulo, cuerpo in re.findall(r'^## ([^\n]*)\n(.*?)(?=^## |\Z)', limpio, re.M | re.S):
-        if titulo.strip() == 'Dónde quedamos':
+        if titulo.strip() in ('Dónde quedamos', 'Bandeja de decisiones'):
             continue
         if '- [x]' in cuerpo and '- [ ]' not in cuerpo:
             hay.append(f'PLAN.md: "{titulo}" ya no tiene nada pendiente: pasarla a docs/plan-hecho.md.')
